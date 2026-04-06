@@ -299,16 +299,17 @@ input {
 }
 
 .specimen-letter {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 72px;
   color: var(--ink);
   line-height: 1;
   letter-spacing: -0.02em;
+  font-weight: 300;
 }
 
 .specimen-letter-alt {
-  font-family: var(--font-body);
-  font-weight: 300;
+  font-family: var(--font-display);
+  font-weight: 600;
   color: var(--ink-soft);
 }
 

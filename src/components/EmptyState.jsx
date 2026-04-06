@@ -17,16 +17,16 @@ export default function EmptyState({ onSync, loading }) {
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.3, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           />
-          <span className="specimen-letter specimen-letter-alt">Bb</span>
+          <span className="specimen-letter specimen-letter-alt">Zz</span>
         </div>
 
         <h1 className="empty-title">
-          Discover your<br />font combinations
+          A better way to browse<br />your system fonts
         </h1>
 
         <p className="empty-desc">
-          Sync your system fonts to explore pairings, browse your library,
-          and find the perfect typographic duo for your next project.
+          Sync your local font library to browse, preview, and explore
+          the fonts already installed on your device in a cleaner, more visual way.
         </p>
 
         <motion.button
