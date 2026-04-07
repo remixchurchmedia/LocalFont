@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { Copy } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Copy, MoreHorizontal, Minus, Plus } from 'lucide-react'
 
 // Custom dice faces with larger dots
 const DOT_LAYOUTS = [
@@ -61,6 +61,152 @@ function getWeightsForFont(font) {
   return [400]
 }
 
+function StepperRow({ label, value, min, max, step, onChange, display }) {
+  return (
+    <div className="stepper-row">
+      <span className="stepper-label">{label}</span>
+      <div className="stepper-controls">
+        <button
+          className="stepper-btn"
+          onClick={() => onChange(Math.max(min, +(value - step).toFixed(2)))}
+        >
+          <Minus size={12} />
+        </button>
+        <input
+          type="range"
+          className="stepper-range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+        <button
+          className="stepper-btn"
+          onClick={() => onChange(Math.min(max, +(value + step).toFixed(2)))}
+        >
+          <Plus size={12} />
+        </button>
+        <span className="stepper-value">{display ? display(value) : value}</span>
+      </div>
+    </div>
+  )
+}
+
+function WeightMenu({ value, onChange, weights }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onClick)
+    return () => document.removeEventListener('mousedown', onClick)
+  }, [open])
+
+  const currentLabel = WEIGHT_LABELS[value] || value
+
+  return (
+    <div className="weight-menu" ref={ref}>
+      <button
+        className="weight-trigger"
+        onClick={() => setOpen(o => !o)}
+      >
+        <span>{currentLabel}</span>
+        <svg width="8" height="5" viewBox="0 0 8 5" fill="none">
+          <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+      {open && (
+        <div className="weight-popover">
+          {weights.map(w => (
+            <button
+              key={w}
+              className={`weight-option${value === w ? ' active' : ''}`}
+              onClick={() => { onChange(w); setOpen(false) }}
+            >
+              {WEIGHT_LABELS[w] || w}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SettingsMenu({
+  size, onSizeChange, sizeMin, sizeMax, sizeDefault,
+  lineHeight, onLineHeightChange, lhMin, lhMax, lhDefault,
+  tracking, onTrackingChange, trackingDefault,
+}) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onClick)
+    return () => document.removeEventListener('mousedown', onClick)
+  }, [open])
+
+  return (
+    <div className="settings-menu" ref={ref}>
+      <button
+        className="specimen-btn"
+        onClick={() => setOpen(o => !o)}
+        title="Type settings"
+      >
+        <MoreHorizontal size={14} />
+      </button>
+      {open && (
+        <div className="settings-popover">
+          <StepperRow
+            label="Font size"
+            value={size}
+            min={sizeMin}
+            max={sizeMax}
+            step={1}
+            onChange={onSizeChange}
+            display={(v) => `${v}px`}
+          />
+          <StepperRow
+            label="Line height"
+            value={lineHeight}
+            min={lhMin}
+            max={lhMax}
+            step={0.05}
+            onChange={onLineHeightChange}
+            display={(v) => v.toFixed(2)}
+          />
+          <StepperRow
+            label="Letter spacing"
+            value={tracking}
+            min={-25}
+            max={25}
+            step={0.5}
+            onChange={onTrackingChange}
+            display={(v) => `${v > 0 ? '+' : ''}${v}`}
+          />
+          <button
+            className="settings-reset"
+            onClick={() => {
+              onSizeChange(sizeDefault)
+              onLineHeightChange(lhDefault)
+              onTrackingChange(trackingDefault)
+            }}
+          >
+            Reset to defaults
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function ComboViewer({
   headingFont,
   bodyFont,
@@ -68,6 +214,18 @@ export default function ComboViewer({
   bodyWeight,
   onHeadingWeightChange,
   onBodyWeightChange,
+  headingLineHeight,
+  bodyLineHeight,
+  onHeadingLineHeightChange,
+  onBodyLineHeightChange,
+  headingTracking,
+  bodyTracking,
+  onHeadingTrackingChange,
+  onBodyTrackingChange,
+  headingSize,
+  bodySize,
+  onHeadingSizeChange,
+  onBodySizeChange,
   sampleText,
   onRollHeading,
   onRollBody,
@@ -98,7 +256,7 @@ export default function ComboViewer({
           disabled={rollingHeading || rollingBody}
         >
           <RollingDice rolling={rollingHeading || rollingBody} size={15} />
-          Randomize
+          Randomize All
         </button>
       </div>
 
@@ -119,15 +277,26 @@ export default function ComboViewer({
         </div>
         <div className="specimen-controls">
           <span className="specimen-font-cat">{headingFont.category}</span>
-          <select
-            className="weight-select"
+          <SettingsMenu
+            size={headingSize}
+            onSizeChange={onHeadingSizeChange}
+            sizeMin={32}
+            sizeMax={120}
+            sizeDefault={72}
+            lineHeight={headingLineHeight}
+            onLineHeightChange={onHeadingLineHeightChange}
+            lhMin={0.8}
+            lhMax={1.6}
+            lhDefault={1.0}
+            tracking={headingTracking}
+            onTrackingChange={onHeadingTrackingChange}
+            trackingDefault={0}
+          />
+          <WeightMenu
             value={headingWeight}
-            onChange={(e) => onHeadingWeightChange(Number(e.target.value))}
-          >
-            {headingWeights.map(w => (
-              <option key={w} value={w}>{WEIGHT_LABELS[w] || w}</option>
-            ))}
-          </select>
+            onChange={onHeadingWeightChange}
+            weights={headingWeights}
+          />
           <button
             className="specimen-btn specimen-btn-roll"
             onClick={onRollHeading}
@@ -147,6 +316,9 @@ export default function ComboViewer({
             style={{
               fontFamily: `"${headingFont.family}", ${headingFont.category}`,
               fontWeight: headingWeight,
+              fontSize: `${headingSize}px`,
+              lineHeight: headingLineHeight,
+              letterSpacing: `${headingTracking / 100}em`,
             }}
           >
             {sampleText.heading}
@@ -159,6 +331,9 @@ export default function ComboViewer({
             style={{
               fontFamily: `"${bodyFont.family}", ${bodyFont.category}`,
               fontWeight: bodyWeight,
+              fontSize: `${bodySize}px`,
+              lineHeight: bodyLineHeight,
+              letterSpacing: `${bodyTracking / 100}em`,
             }}
           >
             {sampleText.body}
@@ -183,15 +358,26 @@ export default function ComboViewer({
         </div>
         <div className="specimen-controls">
           <span className="specimen-font-cat">{bodyFont.category}</span>
-          <select
-            className="weight-select"
+          <SettingsMenu
+            size={bodySize}
+            onSizeChange={onBodySizeChange}
+            sizeMin={12}
+            sizeMax={32}
+            sizeDefault={18}
+            lineHeight={bodyLineHeight}
+            onLineHeightChange={onBodyLineHeightChange}
+            lhMin={1.2}
+            lhMax={2.2}
+            lhDefault={1.7}
+            tracking={bodyTracking}
+            onTrackingChange={onBodyTrackingChange}
+            trackingDefault={0}
+          />
+          <WeightMenu
             value={bodyWeight}
-            onChange={(e) => onBodyWeightChange(Number(e.target.value))}
-          >
-            {bodyWeights.map(w => (
-              <option key={w} value={w}>{WEIGHT_LABELS[w] || w}</option>
-            ))}
-          </select>
+            onChange={onBodyWeightChange}
+            weights={bodyWeights}
+          />
           <button
             className="specimen-btn specimen-btn-roll"
             onClick={onRollBody}

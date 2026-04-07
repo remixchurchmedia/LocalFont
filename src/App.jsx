@@ -24,6 +24,12 @@ export default function App() {
   const [bodyFont, setBodyFont] = useState(null)
   const [headingWeight, setHeadingWeight] = useState(400)
   const [bodyWeight, setBodyWeight] = useState(400)
+  const [headingLineHeight, setHeadingLineHeight] = useState(1.0)
+  const [bodyLineHeight, setBodyLineHeight] = useState(1.7)
+  const [headingTracking, setHeadingTracking] = useState(0)
+  const [bodyTracking, setBodyTracking] = useState(0)
+  const [headingSize, setHeadingSize] = useState(72)
+  const [bodySize, setBodySize] = useState(18)
   const [rollingHeading, setRollingHeading] = useState(false)
   const [rollingBody, setRollingBody] = useState(false)
 
@@ -116,6 +122,18 @@ export default function App() {
             bodyWeight={bodyWeight}
             onHeadingWeightChange={setHeadingWeight}
             onBodyWeightChange={setBodyWeight}
+            headingLineHeight={headingLineHeight}
+            bodyLineHeight={bodyLineHeight}
+            onHeadingLineHeightChange={setHeadingLineHeight}
+            onBodyLineHeightChange={setBodyLineHeight}
+            headingTracking={headingTracking}
+            bodyTracking={bodyTracking}
+            onHeadingTrackingChange={setHeadingTracking}
+            onBodyTrackingChange={setBodyTracking}
+            headingSize={headingSize}
+            bodySize={bodySize}
+            onHeadingSizeChange={setHeadingSize}
+            onBodySizeChange={setBodySize}
             sampleText={sampleText}
             onRollHeading={rollHeading}
             onRollBody={rollBody}
