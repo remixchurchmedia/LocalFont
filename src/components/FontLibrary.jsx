@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
+import { Heart } from 'lucide-react'
 import FontModal from './FontModal'
+import { useFavorites } from '../utils/useFavorites'
 
 const SAMPLE_TEXT = 'The quick brown fox jumps over the lazy dog'
 
@@ -15,6 +17,7 @@ export default function FontLibrary({
 }) {
   const [selectedFont, setSelectedFont] = useState(null)
   const [cardView, setCardView] = useState('letters') // 'letters' | 'sample'
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   return (
     <div className="font-library">
@@ -91,6 +94,17 @@ export default function FontLibrary({
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               onClick={() => setSelectedFont(font)}
             >
+              <button
+                className={`fav-btn${isFavorite(font.family) ? ' active' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  toggleFavorite(font.family)
+                }}
+                title={isFavorite(font.family) ? 'Remove from favorites' : 'Add to favorites'}
+                aria-label="Toggle favorite"
+              >
+                <Heart size={14} fill={isFavorite(font.family) ? 'currentColor' : 'none'} />
+              </button>
               <div className="font-card-specimen">
                 {cardView === 'letters' ? (
                   <span

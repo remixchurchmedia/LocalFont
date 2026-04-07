@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react'
 import { AnimatePresence } from 'motion/react'
-import { Minus, Plus } from 'lucide-react'
+import { Minus, Plus, Heart } from 'lucide-react'
 import FontModal from './FontModal'
+import { useFavorites } from '../utils/useFavorites'
 
 const DEFAULT_TEXT = 'The quick brown fox jumps over the lazy dog'
 
@@ -10,6 +11,7 @@ export default function TextPreview({ fonts, categories }) {
   const [selectedFont, setSelectedFont] = useState(null)
   const [fontSize, setFontSize] = useState(36)
   const [activeCategory, setActiveCategory] = useState('all')
+  const { isFavorite, toggleFavorite } = useFavorites()
   const displayText = customText || DEFAULT_TEXT
 
   const filteredFonts = useMemo(() => {
@@ -94,6 +96,17 @@ export default function TextPreview({ fonts, categories }) {
             <div className="text-preview-meta">
               <span className="text-preview-name">{font.family}</span>
               <span className="text-preview-cat">{font.category}</span>
+              <button
+                className={`text-preview-fav${isFavorite(font.family) ? ' active' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  toggleFavorite(font.family)
+                }}
+                title={isFavorite(font.family) ? 'Remove from favorites' : 'Add to favorites'}
+                aria-label="Toggle favorite"
+              >
+                <Heart size={13} fill={isFavorite(font.family) ? 'currentColor' : 'none'} />
+              </button>
             </div>
             <p
               className="text-preview-text"

@@ -1,4 +1,4 @@
-import { Link2, Library, Eye, RefreshCcw } from 'lucide-react'
+import { Link2, Library, Eye, RefreshCcw, Heart } from 'lucide-react'
 
 export default function Header({ synced, fontCount, onSync, view, onViewChange }) {
   return (
@@ -36,6 +36,13 @@ export default function Header({ synced, fontCount, onSync, view, onViewChange }
           >
             <span className="nav-icon"><Eye size={15} /></span>
             Preview
+          </button>
+          <button
+            className={`nav-btn ${view === 'favorites' ? 'active' : ''}`}
+            onClick={() => onViewChange('favorites')}
+          >
+            <span className="nav-icon"><Heart size={15} /></span>
+            Favorites
           </button>
         </nav>
       )}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { Copy, MoreHorizontal, Minus, Plus } from 'lucide-react'
+import { Copy, MoreHorizontal, Minus, Plus, Heart } from 'lucide-react'
+import { useFavorites } from '../utils/useFavorites'
 
 // Custom dice faces with larger dots
 const DOT_LAYOUTS = [
@@ -234,6 +235,7 @@ export default function ComboViewer({
   rollingBody,
 }) {
   const [copied, setCopied] = useState(null)
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   if (!headingFont || !bodyFont) return null
 
@@ -292,6 +294,14 @@ export default function ComboViewer({
             onTrackingChange={onHeadingTrackingChange}
             trackingDefault={0}
           />
+          <button
+            className={`specimen-btn specimen-fav${isFavorite(headingFont.family) ? ' active' : ''}`}
+            onClick={() => toggleFavorite(headingFont.family)}
+            title={isFavorite(headingFont.family) ? 'Remove from favorites' : 'Add to favorites'}
+            aria-label="Toggle favorite"
+          >
+            <Heart size={13} fill={isFavorite(headingFont.family) ? 'currentColor' : 'none'} />
+          </button>
           <WeightMenu
             value={headingWeight}
             onChange={onHeadingWeightChange}
@@ -373,6 +383,14 @@ export default function ComboViewer({
             onTrackingChange={onBodyTrackingChange}
             trackingDefault={0}
           />
+          <button
+            className={`specimen-btn specimen-fav${isFavorite(bodyFont.family) ? ' active' : ''}`}
+            onClick={() => toggleFavorite(bodyFont.family)}
+            title={isFavorite(bodyFont.family) ? 'Remove from favorites' : 'Add to favorites'}
+            aria-label="Toggle favorite"
+          >
+            <Heart size={13} fill={isFavorite(bodyFont.family) ? 'currentColor' : 'none'} />
+          </button>
           <WeightMenu
             value={bodyWeight}
             onChange={onBodyWeightChange}

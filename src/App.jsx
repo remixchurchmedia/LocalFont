@@ -5,6 +5,7 @@ import Header from './components/Header'
 import FontLibrary from './components/FontLibrary'
 import ComboViewer from './components/ComboViewer'
 import TextPreview from './components/TextPreview'
+import Favorites from './components/Favorites'
 import EmptyState from './components/EmptyState'
 import LoadingScreen from './components/LoadingScreen'
 
@@ -152,8 +153,10 @@ export default function App() {
             onSearchChange={setSearchQuery}
             categoryFontCounts={categoryFontCounts}
           />
-        ) : (
+        ) : view === 'preview' ? (
           <TextPreview fonts={fonts} categories={CATEGORIES} />
+        ) : (
+          <Favorites fonts={fonts} />
         )}
       </main>
     </div>

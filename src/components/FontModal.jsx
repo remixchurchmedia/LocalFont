@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
+import { Heart } from 'lucide-react'
+import { useFavorites } from '../utils/useFavorites'
 
 const WEIGHT_LABELS = {
   100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular',
@@ -11,6 +13,8 @@ const BODY_TEXT = 'Good typography establishes a visual hierarchy, provides a gr
 export default function FontModal({ font, onClose }) {
   const [weight, setWeight] = useState(400)
   const weights = [...new Set(font.variants.map(v => v.weight))].sort((a, b) => a - b)
+  const { isFavorite, toggleFavorite } = useFavorites()
+  const fav = isFavorite(font.family)
 
   return (
     <motion.div
@@ -37,6 +41,13 @@ export default function FontModal({ font, onClose }) {
               <span className="modal-font-variants">{font.variants.length} styles</span>
             )}
           </div>
+          <button
+            className={`modal-fav${fav ? ' active' : ''}`}
+            onClick={() => toggleFavorite(font.family)}
+            title={fav ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            <Heart size={16} fill={fav ? 'currentColor' : 'none'} />
+          </button>
           <button className="modal-close" onClick={onClose}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M4 4l8 8M12 4L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>

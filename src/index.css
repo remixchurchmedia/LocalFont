@@ -956,6 +956,127 @@ input {
   overflow: hidden;
   transition: box-shadow 0.25s ease;
   cursor: pointer;
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(253, 252, 250, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  z-index: 2;
+}
+
+.font-card:hover .fav-btn,
+.fav-btn.active {
+  opacity: 1;
+}
+
+.fav-btn:hover {
+  color: var(--coral);
+  transform: scale(1.08);
+}
+
+.fav-btn.active {
+  color: var(--coral);
+}
+
+.modal-fav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--parchment);
+  background: var(--white);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  margin-right: 8px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.modal-fav:hover,
+.modal-fav.active {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+.favorites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 96px 16px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.favorites-empty p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.favorites-empty-sub {
+  color: var(--ink-ghost);
+  font-size: 12px !important;
+}
+
+.specimen-fav:hover {
+  color: var(--coral);
+}
+
+.specimen-fav.active {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+.text-preview-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-ghost);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.text-preview-fav:hover {
+  color: var(--coral);
+  transform: scale(1.1);
+}
+
+.text-preview-fav.active {
+  color: var(--coral);
+}
+
+.text-preview-fav {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.text-preview-row:hover .text-preview-fav,
+.text-preview-fav.active {
+  opacity: 1;
 }
 
 .font-card:hover {
